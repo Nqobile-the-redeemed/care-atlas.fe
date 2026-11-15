@@ -11,7 +11,7 @@ import type { ReactNode } from 'react'
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <HalfScreenModalProvider>
-      <div className='min-h-screen bg-white text-gray-900'>
+      <div className='site-shell min-h-screen text-gray-900'>
         <SiteHeader />
         <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <main>{children}</main>

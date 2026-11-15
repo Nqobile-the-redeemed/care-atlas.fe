@@ -34,7 +34,7 @@ function groupSlots(slots: BookingSlot[]) {
   }, {})
 }
 
-export function BookingPanel() {
+export function BookingPanel({ defaultEmail = '' }: { defaultEmail?: string }) {
   const activityAttempt = useRef<string | null>(null)
   const activityStarted = useRef(false)
   const activity = (stage: string, control?: string) => {
@@ -355,6 +355,7 @@ export function BookingPanel() {
               id='email'
               name='email'
               type='email'
+              defaultValue={defaultEmail}
               className={fieldClass(Boolean(errors.email))}
               placeholder='you@example.co.uk'
             />

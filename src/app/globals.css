@@ -723,3 +723,271 @@ span.flatpickr-weekday,
   opacity: 0.8;
   cursor: grabbing; /* Changes the cursor to indicate dragging */
 }
+
+/* Care Atlas glass theme */
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #031324;
+}
+
+.site-shell::before {
+  position: fixed;
+  z-index: -1;
+  inset: -18%;
+  content: '';
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 12% 28%, rgba(43, 86, 255, 0.7) 0 9%, transparent 25%),
+    radial-gradient(circle at 88% 16%, rgba(255, 84, 191, 0.56) 0 8%, transparent 24%),
+    radial-gradient(circle at 76% 78%, rgba(0, 220, 166, 0.48) 0 9%, transparent 26%),
+    radial-gradient(circle at 28% 86%, rgba(116, 62, 255, 0.58) 0 8%, transparent 25%), #031324;
+  filter: blur(44px) saturate(120%);
+  animation: atlas-globes 24s ease-in-out infinite alternate;
+}
+
+.site-shell main > section {
+  background-color: rgba(255, 255, 255, 0.82) !important;
+  backdrop-filter: blur(28px);
+}
+
+.site-shell main > section:nth-child(even) {
+  background-color: rgba(244, 248, 255, 0.78) !important;
+}
+
+.cosmic-home {
+  color: white;
+  background: linear-gradient(160deg, rgba(3, 19, 36, 0.97), rgba(5, 25, 43, 0.9));
+}
+
+.cosmic-section {
+  position: relative;
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding: 7rem clamp(1.25rem, 7vw, 6.5rem);
+}
+
+.cosmic-section + .cosmic-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-glass,
+.glass-panel,
+.glass-card,
+.booking-glass {
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 24px 80px rgba(2, 12, 27, 0.16);
+  backdrop-filter: blur(28px) saturate(125%);
+}
+
+.hero-glass {
+  border-radius: 2rem;
+  background: rgba(3, 19, 36, 0.35);
+  box-shadow: 0 30px 90px rgba(2, 12, 27, 0.28);
+}
+
+.cosmic-home .glass-card {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.06));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.2);
+}
+
+.section-kicker {
+  color: #7df3ca;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.cosmic-button,
+.glass-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border-radius: 999px;
+  padding: 0.8rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.cosmic-button {
+  background: #032dfb;
+  color: white;
+}
+
+.glass-button {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.11);
+  color: white;
+}
+
+.cosmic-button:hover,
+.glass-button:hover {
+  transform: translateY(-2px);
+}
+
+.orb-icon {
+  color: white;
+  background: linear-gradient(135deg, #103ef7, #8b5cf6 55%, #ee5caf);
+  box-shadow: 0 12px 30px rgba(41, 72, 238, 0.35);
+}
+
+.tender-ticker {
+  overflow: hidden;
+}
+
+.tender-ticker-track {
+  display: flex;
+  min-width: max-content;
+  animation: atlas-ticker 42s linear infinite;
+}
+
+.tender-ticker:hover .tender-ticker-track {
+  animation-play-state: paused;
+}
+
+.tender-ticker-card {
+  display: grid;
+  width: min(82vw, 360px);
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  column-gap: 0.75rem;
+  padding: 0.85rem 1.2rem;
+  text-align: left;
+  border-right: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.tender-carousel {
+  display: grid;
+  grid-auto-columns: min(86vw, 390px);
+  grid-auto-flow: column;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem 1.5rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+}
+
+.tender-card,
+.service-card,
+.blog-card {
+  min-height: 410px;
+  border-radius: 1.75rem;
+  padding: 1.75rem;
+  scroll-snap-align: start;
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease;
+}
+
+.tender-card:hover,
+.service-card:hover,
+.blog-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(125, 243, 202, 0.56);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.tag {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.tag-green {
+  background: rgba(125, 243, 202, 0.18);
+  color: #a7f3d0;
+}
+.tag-gold {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+}
+.tag-blue {
+  background: rgba(96, 165, 250, 0.17);
+  color: #bfdbfe;
+}
+
+.blog-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-orb {
+  position: absolute;
+  top: -4rem;
+  right: -4rem;
+  width: 13rem;
+  height: 13rem;
+  border-radius: 999px;
+  filter: blur(18px);
+  opacity: 0.62;
+  transition: transform 500ms ease;
+}
+
+.blog-card:hover .blog-orb {
+  transform: scale(1.18) translate(-0.75rem, 0.75rem);
+}
+.blog-orb-1 {
+  background: linear-gradient(135deg, #185cff, #8b5cf6);
+}
+.blog-orb-2 {
+  background: linear-gradient(135deg, #00c58e, #16a3ff);
+}
+.blog-orb-3 {
+  background: linear-gradient(135deg, #ff5bbd, #ff9f43);
+}
+
+.booking-glass {
+  overflow: hidden;
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.booking-glass > * {
+  background: transparent !important;
+}
+
+@keyframes atlas-globes {
+  0% {
+    transform: translate3d(-2%, -2%, 0) rotate(-2deg) scale(1);
+  }
+  50% {
+    transform: translate3d(3%, 2%, 0) rotate(3deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-1%, 4%, 0) rotate(-3deg) scale(1.03);
+  }
+}
+
+@keyframes atlas-ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 639px) {
+  .cosmic-section {
+    padding-block: 5rem;
+  }
+  .hero-glass {
+    border-radius: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell::before,
+  .tender-ticker-track {
+    animation: none;
+  }
+}

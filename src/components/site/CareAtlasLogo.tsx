@@ -8,31 +8,23 @@ type CareAtlasLogoProps = {
 
 export function CareAtlasLogo({ variant = 'light', compact = false, className = '' }: CareAtlasLogoProps) {
   const isDark = variant === 'dark'
-  const titleColor = isDark ? 'text-white' : 'text-gray-950'
-  const subtitleColor = isDark ? 'text-blue-light-200' : 'text-brand-700'
+  const titleColor = isDark ? 'text-white' : 'text-slate-950'
 
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <span
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-1 ${
-          isDark ? 'shadow-theme-sm ring-1 ring-white/20' : ''
-        }`}
-      >
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <span className='flex h-10 w-10 shrink-0 items-center justify-center'>
         <Image
-          src='/images/logo/care-atlas-logo.svg'
+          src='/images/logo/care-atlas-figma-logo.svg'
           alt={compact ? 'Care Atlas' : ''}
           aria-hidden={compact ? undefined : true}
-          width={48}
-          height={47}
+          width={40}
+          height={40}
           className='h-full w-full object-contain'
           unoptimized
         />
       </span>
       {!compact && (
-        <span className='leading-tight'>
-          <span className={`block text-lg font-semibold tracking-[0.03em] ${titleColor}`}>CARE ATLAS</span>
-          <span className={`block text-xs font-medium ${subtitleColor}`}>Care consultancy and enablement</span>
-        </span>
+        <span className={`text-xl font-medium tracking-[-0.03em] sm:text-2xl ${titleColor}`}>Care Atlas</span>
       )}
     </span>
   )
