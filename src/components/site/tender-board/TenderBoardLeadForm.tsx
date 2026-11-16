@@ -220,7 +220,7 @@ export function TenderBoardLeadForm({
           onChange={value => formik.setFieldValue('message', value)}
           error={fieldError(formik, 'message')}
         />
-        <label className='flex gap-3 text-sm leading-6 text-gray-600'>
+        <label className='tender-consent-option flex gap-3 text-sm leading-6 text-gray-600'>
           <input
             type='checkbox'
             name='whatsappTenderAlerts'
@@ -235,7 +235,7 @@ export function TenderBoardLeadForm({
             +447700900123). No OrbitMirai account is needed. Reply STOP at any time.
           </span>
         </label>
-        <label className='flex gap-3 text-sm leading-6 text-gray-600'>
+        <label className='tender-consent-option flex gap-3 text-sm leading-6 text-gray-600'>
           <input
             required
             type='checkbox'
