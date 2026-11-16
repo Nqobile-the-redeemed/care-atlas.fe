@@ -259,37 +259,47 @@ export function HomePageExperience() {
           title='Find your next opportunity.'
           body='The latest supported living and domiciliary care tenders, ready to explore.'
         />
-        <div className='tender-carousel mt-12'>
-          {tendersLoading
-            ? Array.from({ length: 4 }, (_, index) => (
-                <div key={index} className='glass-card tender-card animate-pulse' />
-              ))
-            : tenders.map(tender => (
-                <button
-                  key={tender.id}
-                  type='button'
-                  onClick={() => openTender(tender)}
-                  className='glass-card tender-card group text-left'
-                >
-                  <span className='inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-950'>
-                    {daysLabel(tender)}
-                  </span>
-                  <h3 className='mt-5 text-2xl font-light tracking-[-0.025em] text-white'>{tender.title}</h3>
-                  <div className='mt-4 flex items-start justify-between gap-4 text-sm text-white/65'>
-                    <span>{tender.buyer ?? tender.region}</span>
-                    <span className='shrink-0 font-semibold text-white'>{valueLabel(tender)}</span>
-                  </div>
-                  <p className='mt-5 line-clamp-3 text-sm leading-6 text-white/65'>{tender.summary}</p>
-                  <div className='mt-6 flex flex-wrap gap-2'>
-                    <span className='tag tag-green'>New</span>
-                    <span className='tag tag-gold'>{tender.category}</span>
-                    <span className='tag tag-blue'>{tender.commercialVehicleLabels?.[0] ?? tender.region}</span>
-                  </div>
-                  <span className='mt-7 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300'>
-                    View tender <SiteIcon name='arrow' className='h-4 w-4 transition group-hover:translate-x-1' />
-                  </span>
-                </button>
-              ))}
+        <div className='tender-carousel-fade mt-12'>
+          <div className={`tender-carousel-track ${tendersLoading || tenders.length === 0 ? 'is-loading' : ''}`}>
+            {tendersLoading
+              ? Array.from({ length: 4 }, (_, index) => (
+                  <div key={index} className='glass-card tender-card animate-pulse' />
+                ))
+              : [...tenders, ...tenders].map((tender, index) => (
+                  <button
+                    key={`${tender.id}-${index}`}
+                    type='button'
+                    onClick={() => openTender(tender)}
+                    className='glass-card tender-card group text-left'
+                  >
+                    <span className='inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-slate-950'>
+                      {daysLabel(tender)}
+                    </span>
+                    <h3 className='mt-5 text-2xl font-light tracking-[-0.025em] text-white'>{tender.title}</h3>
+                    <div className='mt-4 flex items-start justify-between gap-4 text-sm text-white/65'>
+                      <span>{tender.buyer ?? tender.region}</span>
+                      <span className='shrink-0 font-semibold text-white'>{valueLabel(tender)}</span>
+                    </div>
+                    <p className='mt-5 line-clamp-3 text-sm leading-6 text-white/65'>{tender.summary}</p>
+                    <div className='mt-6 flex flex-wrap gap-2'>
+                      <span className='tag tag-green'>New</span>
+                      <span className='tag tag-gold'>{tender.category}</span>
+                      <span className='tag tag-blue'>{tender.commercialVehicleLabels?.[0] ?? tender.region}</span>
+                    </div>
+                    <span className='mt-7 inline-flex items-center gap-2 text-sm font-semibold text-emerald-300'>
+                      View tender <SiteIcon name='arrow' className='h-4 w-4 transition group-hover:translate-x-1' />
+                    </span>
+                  </button>
+                ))}
+            {!tendersLoading && tenders.length === 0 && (
+              <Link
+                href='/tenders'
+                className='glass-card tender-card flex items-center justify-center text-center text-lg text-white/75'
+              >
+                Browse current tender opportunities
+              </Link>
+            )}
+          </div>
         </div>
         <div className='mt-10 text-center'>
           <Link href='/tenders' className='glass-button'>

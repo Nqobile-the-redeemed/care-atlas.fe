@@ -82,7 +82,7 @@ export function HalfScreenModal() {
   }, [closeModal, isOpen])
 
   useEffect(() => {
-    if (!isOpen || isDesktop) return
+    if (!isOpen) return
 
     const previousOverflow = document.body.style.overflow
     const previousOverscrollBehavior = document.body.style.overscrollBehavior
@@ -93,7 +93,7 @@ export function HalfScreenModal() {
       document.body.style.overflow = previousOverflow
       document.body.style.overscrollBehavior = previousOverscrollBehavior
     }
-  }, [isDesktop, isOpen])
+  }, [isOpen])
 
   const TemplateComponent = useMemo(() => template?.component ?? null, [template])
   const modalWidth = isExpanded ? EXPANDED_WIDTH : width
@@ -137,33 +137,28 @@ export function HalfScreenModal() {
         />
       )}
       {isDesktop ? (
-        <div
-          className='pointer-events-none fixed right-0 bottom-0 left-0 z-50 flex justify-end'
-          style={{
-            top: 'var(--site-header-height, 72px)'
-          }}
-        >
+        <div className='pointer-events-none fixed inset-0 z-[11000] flex justify-end'>
           <section
             role='dialog'
             aria-labelledby={titleId}
             aria-describedby={describedByIds}
             aria-hidden={!isOpen}
-            className={`pointer-events-auto flex h-full max-w-full transform flex-col border-l border-gray-200 bg-white shadow-2xl transition-transform duration-300 ease-out motion-reduce:!duration-0 ${
+            className={`pointer-events-auto flex h-full max-w-full transform flex-col border-l border-white/15 bg-[#061626] text-white shadow-[-30px_0_90px_rgba(0,0,0,.45)] transition-transform duration-300 ease-out motion-reduce:!duration-0 ${
               isOpen ? 'translate-x-0' : 'translate-x-full'
             }`}
             style={{
               width: modalWidth,
-              height: 'calc(100dvh - var(--site-header-height, 72px))'
+              height: '100dvh'
             }}
           >
-            <header className='flex items-start justify-between gap-4 border-b border-gray-200 bg-gray-50 px-4 py-4 md:px-6'>
+            <header className='flex items-start justify-between gap-4 border-b border-white/10 bg-slate-950/80 px-4 py-4 backdrop-blur-2xl md:px-6'>
               <div className='min-w-0'>
                 <p className='text-brand-600 text-xs font-semibold tracking-[0.08em] uppercase'>Tender support</p>
-                <h2 id={titleId} className='mt-1 truncate text-xl font-semibold text-gray-950'>
+                <h2 id={titleId} className='mt-1 truncate text-xl font-semibold text-white'>
                   {headerConfig?.title ?? 'Tender details'}
                 </h2>
                 {headerConfig?.subtitle && (
-                  <p id={subtitleId} className='mt-1 text-sm text-gray-500'>
+                  <p id={subtitleId} className='mt-1 text-sm text-slate-400'>
                     {headerConfig.subtitle}
                   </p>
                 )}
@@ -174,7 +169,7 @@ export function HalfScreenModal() {
                   onClick={() => setIsExpanded(current => !current)}
                   variant='tertiary'
                   size='sm'
-                  className='h-10 w-10 p-0 text-gray-500 hover:bg-gray-200 hover:text-gray-900'
+                  className='h-10 w-10 p-0 text-slate-300 hover:bg-white/10 hover:text-white'
                   aria-label={isExpanded ? 'Minimize drawer' : 'Expand drawer'}
                   leftIcon={
                     isExpanded ? (
@@ -190,7 +185,7 @@ export function HalfScreenModal() {
                   onClick={closeModal}
                   variant='tertiary'
                   size='sm'
-                  className='h-10 w-10 p-0 text-gray-500 hover:bg-gray-200 hover:text-gray-900'
+                  className='h-10 w-10 p-0 text-slate-300 hover:bg-white/10 hover:text-white'
                   aria-label={headerConfig?.closeLabel ?? 'Close tender details'}
                   leftIcon={<SiteIcon name='close' className='h-5 w-5' />}
                 />
@@ -203,14 +198,14 @@ export function HalfScreenModal() {
           </section>
         </div>
       ) : (
-        <div className='pointer-events-none fixed inset-0 z-[10000]' onMouseDown={handleBackdropMouseDown}>
+        <div className='pointer-events-none fixed inset-0 z-[11000]' onMouseDown={handleBackdropMouseDown}>
           <section
             role='dialog'
             aria-modal='true'
             aria-labelledby={titleId}
             aria-describedby={describedByIds}
             aria-hidden={!isOpen}
-            className={`pointer-events-auto absolute right-0 bottom-0 left-0 flex w-full flex-col overflow-hidden border-t border-gray-200 bg-white shadow-2xl transition-transform motion-reduce:!duration-0 ${mobileTranslateClass}`}
+            className={`pointer-events-auto absolute right-0 bottom-0 left-0 flex w-full flex-col overflow-hidden border-t border-white/15 bg-[#061626] text-white shadow-2xl transition-transform motion-reduce:!duration-0 ${mobileTranslateClass}`}
             style={{
               height: 'calc(100dvh - max(12px, env(safe-area-inset-top)))',
               maxHeight: 'calc(100dvh - max(12px, env(safe-area-inset-top)))',
@@ -225,7 +220,7 @@ export function HalfScreenModal() {
             }}
           >
             <header
-              className={`flex items-start justify-between gap-3 border-b border-gray-200 bg-gray-50 px-4 py-3 ${sheetSnap === 'minimized' ? 'cursor-pointer' : ''}`}
+              className={`flex items-start justify-between gap-3 border-b border-white/10 bg-slate-950/80 px-4 py-3 ${sheetSnap === 'minimized' ? 'cursor-pointer' : ''}`}
               onClick={sheetSnap === 'minimized' ? toggleMobileSnap : undefined}
               role={sheetSnap === 'minimized' ? 'button' : undefined}
               tabIndex={sheetSnap === 'minimized' ? 0 : undefined}
@@ -244,12 +239,12 @@ export function HalfScreenModal() {
                 </p>
                 <h2
                   id={titleId}
-                  className={`text-lg font-semibold text-gray-950 ${sheetSnap === 'minimized' ? 'line-clamp-1' : 'truncate'}`}
+                  className={`text-lg font-semibold text-white ${sheetSnap === 'minimized' ? 'line-clamp-1' : 'truncate'}`}
                 >
                   {headerConfig?.title ?? 'Tender details'}
                 </h2>
                 {headerConfig?.subtitle && sheetSnap !== 'minimized' && (
-                  <p id={subtitleId} className='mt-1 truncate text-sm text-gray-500'>
+                  <p id={subtitleId} className='mt-1 truncate text-sm text-slate-400'>
                     {headerConfig.subtitle}
                   </p>
                 )}

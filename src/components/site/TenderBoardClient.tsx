@@ -1465,7 +1465,7 @@ export function TenderBoardClient({
   )
 
   return (
-    <div className='min-w-0 space-y-4 overflow-x-hidden'>
+    <div className='tender-board-dark min-w-0 space-y-4 overflow-x-hidden'>
       {error && !loading && <p className='bg-error-50 text-error-700 rounded-lg p-3 text-sm font-medium'>{error}</p>}
       {saveNotice && (
         <p role='status' className='border-brand-200 bg-brand-50 text-brand-900 rounded-lg border p-3 text-sm'>

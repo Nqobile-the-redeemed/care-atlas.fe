@@ -748,12 +748,87 @@ span.flatpickr-weekday,
 }
 
 .site-shell main > section {
-  background-color: rgba(255, 255, 255, 0.82) !important;
-  backdrop-filter: blur(28px);
+  background-color: transparent !important;
+  backdrop-filter: none;
 }
 
 .site-shell main > section:nth-child(even) {
-  background-color: rgba(244, 248, 255, 0.78) !important;
+  background-color: rgba(3, 19, 36, 0.2) !important;
+}
+
+.site-shell main {
+  color: #f8fafc;
+}
+
+.site-shell main .bg-white,
+.site-shell main [class*='bg-white/'] {
+  background-color: rgba(8, 25, 45, 0.78) !important;
+}
+
+.site-shell main .bg-gray-50,
+.site-shell main .bg-brand-25,
+.site-shell main .bg-brand-50 {
+  background-color: rgba(15, 36, 59, 0.72) !important;
+}
+
+.site-shell main .text-gray-950,
+.site-shell main .text-gray-900,
+.site-shell main .text-gray-800,
+.site-shell main .text-gray-700 {
+  color: #f8fafc !important;
+}
+
+.site-shell main .text-gray-600,
+.site-shell main .text-gray-500,
+.site-shell main .text-gray-400 {
+  color: #aebdd0 !important;
+}
+
+.site-shell main .border-gray-100,
+.site-shell main .border-gray-200,
+.site-shell main .border-gray-300,
+.site-shell main .border-brand-100,
+.site-shell main .border-brand-200 {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.site-shell main :where(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background-color: rgba(3, 18, 33, 0.72) !important;
+  color: #f8fafc !important;
+  color-scheme: dark;
+}
+
+.site-shell main :where(input, textarea)::placeholder {
+  color: #718198 !important;
+}
+
+.site-shell main select option {
+  background: #071a2d;
+  color: #f8fafc;
+}
+
+.site-shell main :where(input[type='checkbox'], input[type='radio']) {
+  accent-color: #2c52ff;
+}
+
+.hero-glass #hero-email {
+  background: transparent !important;
+  color: #0f172a !important;
+  color-scheme: light;
+}
+
+.hero-glass #hero-email::placeholder {
+  color: #64748b !important;
+}
+
+.hero-glass form.bg-white,
+.cosmic-home .tender-card .bg-white {
+  background-color: #fff !important;
+}
+
+.cosmic-home .tender-card .bg-white {
+  color: #0f172a !important;
 }
 
 .cosmic-home {
@@ -864,16 +939,33 @@ span.flatpickr-weekday,
   border-right: 1px solid rgba(255, 255, 255, 0.18);
 }
 
-.tender-carousel {
-  display: grid;
-  grid-auto-columns: min(86vw, 390px);
-  grid-auto-flow: column;
+.tender-carousel-fade {
+  overflow: hidden;
+  padding-block: 0.5rem 1.5rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.tender-carousel-track {
+  display: flex;
+  width: max-content;
   gap: 1.25rem;
-  overflow-x: auto;
-  padding: 0.5rem 0.25rem 1.5rem;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.35) transparent;
+  padding-inline: 1.25rem;
+  animation: atlas-tender-carousel 54s linear infinite;
+  will-change: transform;
+}
+
+.tender-carousel-track:hover {
+  animation-play-state: paused;
+}
+
+.tender-carousel-track.is-loading {
+  animation: none;
+}
+
+.tender-carousel-track .tender-card {
+  width: min(86vw, 390px);
+  flex: 0 0 auto;
 }
 
 .tender-card,
@@ -951,11 +1043,128 @@ span.flatpickr-weekday,
 .booking-glass {
   overflow: hidden;
   border-radius: 2rem;
-  background: rgba(255, 255, 255, 0.9);
+  background: linear-gradient(145deg, rgba(20, 43, 68, 0.82), rgba(4, 20, 37, 0.9));
 }
 
 .booking-glass > * {
   background: transparent !important;
+}
+
+.booking-panel .bg-white,
+.booking-panel .bg-gray-50,
+.booking-panel [class*='bg-white/'],
+.booking-panel [class*='bg-gray-'] {
+  background-color: rgba(7, 27, 47, 0.75) !important;
+}
+
+.booking-panel .text-gray-950,
+.booking-panel .text-gray-900,
+.booking-panel .text-gray-800,
+.booking-panel .text-gray-700 {
+  color: #f8fafc !important;
+}
+
+.booking-panel .text-gray-600,
+.booking-panel .text-gray-500,
+.booking-panel .text-gray-400 {
+  color: #aebdd0 !important;
+}
+
+.booking-panel .border-gray-100,
+.booking-panel .border-gray-200,
+.booking-panel .border-gray-300,
+.booking-panel .border-gray-mediumGray {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.booking-panel button:not([class*='bg-brand-600']):hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.tender-board-dark,
+.site-shell [role='dialog'] {
+  color: #f8fafc;
+}
+
+.tender-board-dark .bg-white,
+.tender-board-dark .bg-gray-50,
+.site-shell [role='dialog'] .bg-white,
+.site-shell [role='dialog'] .bg-gray-50 {
+  background-color: rgba(8, 27, 47, 0.82) !important;
+}
+
+.tender-board-dark .bg-brand-25,
+.tender-board-dark .bg-brand-50,
+.site-shell [role='dialog'] .bg-brand-25,
+.site-shell [role='dialog'] .bg-brand-50 {
+  background-color: rgba(31, 62, 94, 0.65) !important;
+}
+
+.tender-board-dark .text-gray-950,
+.tender-board-dark .text-gray-900,
+.tender-board-dark .text-gray-800,
+.tender-board-dark .text-gray-700,
+.site-shell [role='dialog'] .text-gray-950,
+.site-shell [role='dialog'] .text-gray-900,
+.site-shell [role='dialog'] .text-gray-800,
+.site-shell [role='dialog'] .text-gray-700 {
+  color: #f8fafc !important;
+}
+
+.tender-board-dark .text-brand-600,
+.tender-board-dark .text-brand-700,
+.tender-board-dark .text-brand-800,
+.tender-board-dark .text-brand-900,
+.site-shell [role='dialog'] .text-brand-600,
+.site-shell [role='dialog'] .text-brand-700,
+.site-shell [role='dialog'] .text-brand-800,
+.site-shell [role='dialog'] .text-brand-900 {
+  color: #7dd3fc !important;
+}
+
+.site-shell [role='dialog'] .bg-blue-50,
+.site-shell [role='dialog'] .bg-success-50,
+.site-shell [role='dialog'] .bg-amber-50 {
+  background-color: rgba(30, 64, 97, 0.72) !important;
+}
+
+.site-shell [role='dialog'] .text-blue-950,
+.site-shell [role='dialog'] .text-success-800,
+.site-shell [role='dialog'] .text-amber-950 {
+  color: #e0f2fe !important;
+}
+
+.tender-board-dark .text-gray-600,
+.tender-board-dark .text-gray-500,
+.tender-board-dark .text-gray-400,
+.site-shell [role='dialog'] .text-gray-600,
+.site-shell [role='dialog'] .text-gray-500,
+.site-shell [role='dialog'] .text-gray-400 {
+  color: #aebdd0 !important;
+}
+
+.tender-board-dark .border-gray-100,
+.tender-board-dark .border-gray-200,
+.tender-board-dark .border-gray-300,
+.site-shell [role='dialog'] .border-gray-100,
+.site-shell [role='dialog'] .border-gray-200,
+.site-shell [role='dialog'] .border-gray-300 {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+.tender-board-dark article,
+.tender-board-dark aside,
+.tender-board-dark form,
+.site-shell [role='dialog'] section {
+  backdrop-filter: blur(18px);
+}
+
+.tender-board-dark :where(input:not([type='checkbox']):not([type='radio']), select, textarea),
+.site-shell [role='dialog'] :where(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  background-color: rgba(3, 18, 33, 0.74) !important;
+  color: #f8fafc !important;
+  color-scheme: dark;
 }
 
 @keyframes atlas-globes {
@@ -976,6 +1185,12 @@ span.flatpickr-weekday,
   }
 }
 
+@keyframes atlas-tender-carousel {
+  to {
+    transform: translateX(calc(-50% - 0.625rem));
+  }
+}
+
 @media (max-width: 639px) {
   .cosmic-section {
     padding-block: 5rem;
@@ -987,7 +1202,8 @@ span.flatpickr-weekday,
 
 @media (prefers-reduced-motion: reduce) {
   .site-shell::before,
-  .tender-ticker-track {
+  .tender-ticker-track,
+  .tender-carousel-track {
     animation: none;
   }
 }

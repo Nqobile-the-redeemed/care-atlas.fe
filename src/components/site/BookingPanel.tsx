@@ -20,10 +20,10 @@ import { BookingDateSlotPicker } from './booking/BookingDateSlotPicker'
 type BookingStatus = 'idle' | 'loading' | 'submitting' | 'success' | 'error'
 
 function fieldClass(hasError = false) {
-  return `w-full rounded-lg border bg-white px-4 py-3 text-sm text-gray-900 shadow-theme-xs placeholder:text-gray-400 focus:ring-4 focus:outline-hidden ${
+  return `w-full rounded-xl border bg-slate-950/55 px-4 py-3 text-sm text-white shadow-[inset_0_1px_0_rgba(255,255,255,.05)] placeholder:text-slate-500 focus:ring-4 focus:outline-hidden ${
     hasError
       ? 'border-error-500 focus:border-error-500 focus:ring-error-500/10'
-      : 'border-gray-300 focus:border-brand-300 focus:ring-brand-500/10'
+      : 'border-white/15 focus:border-cyan-300/70 focus:ring-cyan-300/10'
   }`
 }
 
@@ -220,14 +220,17 @@ export function BookingPanel({ defaultEmail = '' }: { defaultEmail?: string }) {
   }
 
   return (
-    <div id='booking' className='border-brand-100 bg-brand-25 shadow-theme-sm rounded-lg border p-6'>
+    <div
+      id='booking'
+      className='booking-panel rounded-[1.75rem] border border-white/15 bg-slate-950/55 p-6 text-white shadow-[0_28px_90px_rgba(0,0,0,.3)] backdrop-blur-2xl sm:p-8'
+    >
       <div className='flex items-start gap-4'>
         <span className='bg-brand-600 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white'>
           <SiteIcon name='calendar' className='h-5 w-5' />
         </span>
         <div>
-          <h2 className='text-2xl font-semibold text-gray-950'>Book a Care Atlas consultation</h2>
-          <p className='mt-2 text-sm leading-6 text-gray-600'>
+          <h2 className='text-2xl font-semibold text-white'>Book a Care Atlas consultation</h2>
+          <p className='mt-2 text-sm leading-6 text-slate-300'>
             Pick a consultation type and a live slot. We will create the calendar booking and send the confirmation by
             email.
           </p>
@@ -295,8 +298,8 @@ export function BookingPanel({ defaultEmail = '' }: { defaultEmail?: string }) {
         <input type='text' name='website' tabIndex={-1} autoComplete='off' aria-hidden='true' className='hidden' />
 
         <div>
-          <label htmlFor='eventType' className='mb-1.5 block text-sm font-semibold text-gray-800'>
-            Consultation type
+          <label htmlFor='eventType' className='mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200'>
+            <SiteIcon name='spark' className='h-4 w-4 text-cyan-300' /> Consultation type
           </label>
           <select
             id='eventType'
@@ -322,8 +325,10 @@ export function BookingPanel({ defaultEmail = '' }: { defaultEmail?: string }) {
 
         <div>
           <div className='mb-2 flex items-center justify-between gap-3'>
-            <label className='block text-sm font-semibold text-gray-800'>Available times</label>
-            <span className='text-xs font-medium text-gray-500'>{slots.length} slots</span>
+            <label className='flex items-center gap-2 text-sm font-semibold text-slate-200'>
+              <SiteIcon name='calendar' className='h-4 w-4 text-cyan-300' /> Available times
+            </label>
+            <span className='text-xs font-medium text-slate-400'>{slots.length} slots</span>
           </div>
           <BookingDateSlotPicker
             slots={slots}
@@ -341,15 +346,15 @@ export function BookingPanel({ defaultEmail = '' }: { defaultEmail?: string }) {
 
         <div className='grid gap-5 md:grid-cols-2'>
           <div>
-            <label htmlFor='name' className='mb-1.5 block text-sm font-semibold text-gray-800'>
-              Full name *
+            <label htmlFor='name' className='mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200'>
+              <SiteIcon name='users' className='h-4 w-4 text-cyan-300' /> Full name *
             </label>
             <input id='name' name='name' className={fieldClass(Boolean(errors.name))} placeholder='Your name' />
             {errors.name && <p className='text-error-600 mt-1.5 text-xs font-medium'>{errors.name}</p>}
           </div>
           <div>
-            <label htmlFor='email' className='mb-1.5 block text-sm font-semibold text-gray-800'>
-              Email address *
+            <label htmlFor='email' className='mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200'>
+              <SiteIcon name='mail' className='h-4 w-4 text-cyan-300' /> Email address *
             </label>
             <input
               id='email'
@@ -362,8 +367,8 @@ export function BookingPanel({ defaultEmail = '' }: { defaultEmail?: string }) {
             {errors.email && <p className='text-error-600 mt-1.5 text-xs font-medium'>{errors.email}</p>}
           </div>
           <div>
-            <label htmlFor='phone' className='mb-1.5 block text-sm font-semibold text-gray-800'>
-              Phone number *
+            <label htmlFor='phone' className='mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200'>
+              <SiteIcon name='phone' className='h-4 w-4 text-cyan-300' /> Phone number *
             </label>
             <input
               id='phone'
@@ -375,8 +380,8 @@ export function BookingPanel({ defaultEmail = '' }: { defaultEmail?: string }) {
             {errors.phone && <p className='text-error-600 mt-1.5 text-xs font-medium'>{errors.phone}</p>}
           </div>
           <div>
-            <label htmlFor='companyName' className='mb-1.5 block text-sm font-semibold text-gray-800'>
-              Organisation
+            <label htmlFor='companyName' className='mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200'>
+              <SiteIcon name='briefcase' className='h-4 w-4 text-cyan-300' /> Organisation
             </label>
             <input
               id='companyName'
@@ -386,8 +391,8 @@ export function BookingPanel({ defaultEmail = '' }: { defaultEmail?: string }) {
             />
           </div>
           <div className='md:col-span-2'>
-            <label htmlFor='currentStage' className='mb-1.5 block text-sm font-semibold text-gray-800'>
-              Current stage
+            <label htmlFor='currentStage' className='mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200'>
+              <SiteIcon name='spark' className='h-4 w-4 text-cyan-300' /> Current stage
             </label>
             <select id='currentStage' name='currentStage' className={fieldClass()} defaultValue=''>
               <option value='' disabled>
@@ -411,8 +416,11 @@ export function BookingPanel({ defaultEmail = '' }: { defaultEmail?: string }) {
 
         <div className='grid gap-5 md:grid-cols-2'>
           <div className='md:col-span-2'>
-            <label htmlFor='bookingMessage' className='mb-1.5 block text-sm font-semibold text-gray-800'>
-              Notes for the meeting
+            <label
+              htmlFor='bookingMessage'
+              className='mb-2 flex items-center gap-2 text-sm font-semibold text-slate-200'
+            >
+              <SiteIcon name='message' className='h-4 w-4 text-cyan-300' /> Notes for the meeting
             </label>
             <textarea
               id='bookingMessage'
