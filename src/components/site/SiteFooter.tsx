@@ -5,6 +5,7 @@ import { FooterNewsletterForm } from './FooterNewsletterForm'
 import { ButtonLink, Container } from './ui'
 import { SiteIcon } from './SiteIcon'
 import { CookieSettingsButton } from './CookieSettingsButton'
+import { businessWhatsappUrl } from '@/lib/businessContact'
 
 const legalLinks = [
   { label: 'Privacy Policy', href: '/privacy-policy' },
@@ -96,6 +97,19 @@ export function SiteFooter() {
               </p>
             </div>
             <FooterNewsletterForm />
+            <div className='mt-5 flex flex-col items-start gap-3 text-sm'>
+              <a
+                href={businessWhatsappUrl('Hello Care Atlas, I would like to make an enquiry.')}
+                target='_blank'
+                rel='noopener noreferrer'
+                className='underline hover:text-blue-200'
+              >
+                WhatsApp enquiries
+              </a>
+              <Link href='/whatsapp' className='underline hover:text-blue-200'>
+                Join our WhatsApp channel
+              </Link>
+            </div>
           </div>
         </div>
       </Container>
