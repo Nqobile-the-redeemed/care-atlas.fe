@@ -8,7 +8,10 @@ import { CookieSettingsButton } from './CookieSettingsButton'
 import { businessWhatsappUrl } from '@/lib/businessContact'
 
 const legalLinks = [
-  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Privacy Policy', href: '/legal/privacy-policy' },
+  { label: 'Refund Policy', href: '/legal/refund-policy' },
+  { label: 'Conflict Policy', href: '/legal/conflict-of-interest' },
+  { label: 'Tender Writing Terms', href: '/legal/tender-writing-terms' },
   { label: 'Terms', href: '/terms' },
   { label: 'Cookies', href: '/cookies' }
 ]
