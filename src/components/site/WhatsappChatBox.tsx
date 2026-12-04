@@ -159,7 +159,7 @@ export function WhatsappChatBox() {
             })
           }}
           className='h-13 min-h-13 w-13 rounded-full bg-[#25D366] p-0 text-white shadow-xl hover:bg-[#1EAE56] focus:ring-[#25D366]/25'
-          leftIcon={<SiteIcon name={open ? 'close' : 'message'} className='h-6 w-6' />}
+          leftIcon={<SiteIcon name={open ? 'close' : 'whatsapp'} className='h-6 w-6' />}
         />
         <button
           type='button'

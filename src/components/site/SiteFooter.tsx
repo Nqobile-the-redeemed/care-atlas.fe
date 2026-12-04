@@ -102,13 +102,30 @@ export function SiteFooter() {
                 href={businessWhatsappUrl('Hello Care Atlas, I would like to make an enquiry.')}
                 target='_blank'
                 rel='noopener noreferrer'
-                className='underline hover:text-blue-200'
+                className='inline-flex items-center gap-2 underline hover:text-blue-200'
               >
+                <SiteIcon name='whatsapp' className='h-4 w-4 shrink-0' />
                 WhatsApp enquiries
               </a>
-              <Link href='/whatsapp' className='underline hover:text-blue-200'>
+              <Link href='/whatsapp' className='inline-flex items-center gap-2 underline hover:text-blue-200'>
+                <SiteIcon name='whatsapp' className='h-4 w-4 shrink-0' />
                 Join our WhatsApp channel
               </Link>
+              <ul aria-label='Care Atlas social media' className='flex flex-wrap gap-x-4 gap-y-2'>
+                {site.social.map(link => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target='_blank'
+                      rel='noopener noreferrer'
+                      className='inline-flex items-center gap-2 underline hover:text-blue-200'
+                    >
+                      <SiteIcon name={link.icon} className='h-4 w-4 shrink-0' />
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
@@ -124,11 +141,6 @@ export function SiteFooter() {
               </Link>
             ))}
             <CookieSettingsButton />
-            {site.social.map(link => (
-              <Link key={link.label} href={link.href} className='transition hover:text-white'>
-                {link.label}
-              </Link>
-            ))}
           </div>
         </Container>
       </div>

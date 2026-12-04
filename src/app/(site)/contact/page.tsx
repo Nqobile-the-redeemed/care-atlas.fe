@@ -3,6 +3,7 @@ import { CareAtlasContactForm } from '@/components/site/CareAtlasContactForm'
 import { SiteIcon } from '@/components/site/SiteIcon'
 import { Container, CtaBand, FaqList, SectionHeading } from '@/components/site/ui'
 import { globalFaqs, site } from '@/data/site'
+import { businessWhatsappUrl } from '@/lib/businessContact'
 import { publicPageMetadata } from '@/lib/seo'
 
 export const metadata = publicPageMetadata({
@@ -56,6 +57,36 @@ export default function ContactPage() {
                   </div>
                 </div>
               ))}
+              <div className='flex gap-4 rounded-lg border border-gray-200 bg-gray-50 p-4'>
+                <span className='bg-brand-50 text-brand-700 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg'>
+                  <SiteIcon name='share' className='h-5 w-5' />
+                </span>
+                <div>
+                  <p className='text-sm font-semibold text-gray-950'>Socials and WhatsApp</p>
+                  <ul className='mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm leading-6'>
+                    {[
+                      ...site.social,
+                      {
+                        label: 'WhatsApp',
+                        icon: 'whatsapp',
+                        href: businessWhatsappUrl('Hello Care Atlas, I would like to make an enquiry.')
+                      }
+                    ].map(link => (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          target='_blank'
+                          rel='noopener noreferrer'
+                          className='text-brand-700 hover:text-brand-900 inline-flex items-center gap-2 underline underline-offset-4'
+                        >
+                          <SiteIcon name={link.icon} className='h-4 w-4 shrink-0' />
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
           <CareAtlasContactForm />

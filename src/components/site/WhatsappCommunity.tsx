@@ -35,7 +35,7 @@ export function WhatsappCommunity() {
         <div className='mt-4'>
           {links?.channelUrl ? (
             <a className={button} href={links.channelUrl} target='_blank' rel='noopener noreferrer'>
-              <SiteIcon name='arrow' className='h-4 w-4' /> Join WhatsApp channel
+              <SiteIcon name='whatsapp' className='h-4 w-4' /> Join WhatsApp channel
             </a>
           ) : (
             <p role='status' className='text-sm text-gray-600'>
@@ -57,7 +57,7 @@ export function WhatsappCommunity() {
           target='_blank'
           rel='noopener noreferrer'
         >
-          <SiteIcon name='phone' className='h-4 w-4' /> Make a WhatsApp enquiry
+          <SiteIcon name='whatsapp' className='h-4 w-4' /> Make a WhatsApp enquiry
         </a>
       </section>
     </div>

@@ -106,8 +106,8 @@ export const site = {
   summary:
     'Care Atlas helps UK care providers, supported living operators, founders, and care professionals launch, stabilise, improve, and grow stronger care services.',
   social: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com' },
-    { label: 'X', href: 'https://x.com' }
+    { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/profile.php?id=61591562702932' },
+    { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/careatlasuk/' }
   ]
 }
 
